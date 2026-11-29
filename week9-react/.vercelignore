@@ -1,0 +1,5 @@
+app-backup/
+AGENTS.md
+.env*
+.next/
+node_modules/
