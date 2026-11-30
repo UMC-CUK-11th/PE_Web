@@ -4,6 +4,10 @@ import com.umc.movie.dto.ApiResponse;
 import com.umc.movie.dto.LoginRequest;
 import com.umc.movie.dto.LoginResponse;
 import com.umc.movie.service.AuthService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +23,11 @@ public class AuthController {
 
   private final AuthService authService;
 
+  @Operation(summary = "로그인", description = "이메일과 비밀번호로 로그인하고 JWT를 발급합니다. JWT 인증 불필요.",
+      requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
+          mediaType = "application/json", examples = @ExampleObject(value = "{\"email\":\"user@example.com\",\"password\":\"Password1!\"}"))))
+  @ApiResponses({@io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "로그인 성공"),
+      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "이메일 또는 비밀번호 오류")})
   @PostMapping("/login")
   public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
     LoginResponse response = authService.login(request);

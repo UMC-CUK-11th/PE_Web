@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequiredArgsConstructor
@@ -25,6 +27,7 @@ public class RatingController {
 
   private final RatingService ratingService;
 
+  @Operation(summary = "회원별 평점 조회", description = "공개 API이며 JWT 인증이 필요하지 않습니다.")
   @GetMapping("/members/{memberId}/ratings")
   public List<RatingResponse> getMemberRatings(
       @PathVariable Long memberId
@@ -32,6 +35,7 @@ public class RatingController {
     return ratingService.getRatingsByMember(memberId);
   }
 
+  @Operation(summary = "평점 등록", description = "JWT 인증이 필요합니다.", security = @SecurityRequirement(name = "bearerAuth"))
   @PostMapping("/ratings")
   public ResponseEntity<ApiResponse<RatingResponse>> create(
       @LoginMember Long memberId,
@@ -42,6 +46,7 @@ public class RatingController {
         .body(ApiResponse.created("평점을 등록했습니다.", rating));
   }
 
+  @Operation(summary = "평점 수정", description = "JWT 인증이 필요합니다.", security = @SecurityRequirement(name = "bearerAuth"))
   @PatchMapping("/ratings/{ratingId}")
   public ResponseEntity<ApiResponse<RatingResponse>> update(
       @LoginMember Long memberId,
@@ -54,6 +59,7 @@ public class RatingController {
     );
   }
 
+  @Operation(summary = "평점 삭제", description = "JWT 인증이 필요합니다.", security = @SecurityRequirement(name = "bearerAuth"))
   @DeleteMapping("/ratings/{ratingId}")
   public ResponseEntity<ApiResponse<Void>> delete(
       @LoginMember Long memberId,
