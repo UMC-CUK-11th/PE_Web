@@ -1,3 +1,6 @@
+"use client";
+
+import { getBrowserStorage } from "../utils/browser-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -44,7 +47,8 @@ export const useMemberPreviewStore = create<MemberPreviewStore>()(persist((set) 
   }),
 }), {
   name: "umcine-member-preview",
-  storage: createJSONStorage(() => localStorage),
+  storage: createJSONStorage(() => getBrowserStorage("local")),
+      skipHydration: true,
   partialize: (state) => ({
     profile: { email: state.profile.email, nickname: state.profile.nickname, avatarUrl: null },
     profilesByEmail: state.profilesByEmail,

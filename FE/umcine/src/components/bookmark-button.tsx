@@ -1,3 +1,5 @@
+"use client";
+
 import { useBookmarkStore } from "../stores/bookmark-store";
 
 interface BookmarkButtonProps {

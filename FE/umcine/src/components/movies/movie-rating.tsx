@@ -1,5 +1,7 @@
+"use client";
+
 import { useState, type SubmitEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createRating } from "../../api/ratings/create-rating";
 import { updateRating } from "../../api/ratings/update-rating";
@@ -44,7 +46,7 @@ export function MovieRating({ movieId }: { movieId: number }) {
       {!session ? (
         <>
           <p>{sessionMessage ?? "로그인 후 평점을 남길 수 있어요."}</p>
-          <Link to="/login" className="rating-login-link">로그인하기</Link>
+          <Link href="/login" className="rating-login-link">로그인하기</Link>
         </>
       ) : ratingsQuery.isPending ? (
         <p role="status">내 평점을 불러오는 중이에요.</p>

@@ -4,6 +4,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Member } from './entity/member.entity.js';
 import { Rating } from './entity/rating.entity.js';
+import { Favorite } from './entity/favorite.entity.js';
+import { FavoriteController } from './controller/favorite.controller.js';
+import { FavoriteService } from './service/favorite.service.js';
 import { MemberController } from './controller/member.controller.js';
 import { RatingController } from './controller/rating.controller.js';
 import { AuthController } from './controller/auth.controller.js';
@@ -25,7 +28,7 @@ import { JwtModule } from '@nestjs/jwt';
       autoLoadEntities: true,
       synchronize: false,
     }),
-    TypeOrmModule.forFeature([Member, Rating]),
+    TypeOrmModule.forFeature([Member, Rating, Favorite]),
 
     JwtModule.registerAsync({
       global: true, // 전역 등록해두면 어느 서비스에서든 JwtService를 주입받을 수 있습니다
@@ -41,7 +44,12 @@ import { JwtModule } from '@nestjs/jwt';
       }),
     }),
   ],
-  controllers: [MemberController, RatingController, AuthController],
-  providers: [MemberService, RatingService, AuthService],
+  controllers: [
+    MemberController,
+    RatingController,
+    AuthController,
+    FavoriteController,
+  ],
+  providers: [MemberService, RatingService, AuthService, FavoriteService],
 })
 export class AppModule {}

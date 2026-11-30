@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import type { TmdbMovieDetail } from "../../api/movies/models";
 import {
   getTmdbBackdropUrl,
@@ -24,7 +26,7 @@ export function MovieCard({ movie }: MovieCardProps) {
           className="relative z-[2] w-full h-full px-20 box-border max-[900px]:px-10"
         >
           <Link
-            to="/"
+            href="/"
             id="movie-card-header-action"
             className="absolute top-[25px] left-20 flex items-center w-auto h-4 p-0 text-white text-[13px] font-bold max-[900px]:left-10"
           >

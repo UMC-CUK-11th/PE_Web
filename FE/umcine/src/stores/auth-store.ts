@@ -1,3 +1,6 @@
+"use client";
+
+import { getBrowserStorage } from "../utils/browser-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -25,7 +28,8 @@ export const useAuthStore = create<AuthStore>()(persist(
   }),
   {
     name: "umcine-auth-session",
-    storage: createJSONStorage(() => sessionStorage),
+    storage: createJSONStorage(() => getBrowserStorage("session")),
+    skipHydration: true,
     partialize: (state) => ({ session: state.session }),
   },
 ));

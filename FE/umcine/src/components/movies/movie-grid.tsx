@@ -1,15 +1,18 @@
-import { useState } from "react";
+"use client";
+
+import { useMemo, useSyncExternalStore } from "react";
 import type { TmdbMovieListItem } from "../../api/movies/models";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { cn } from "../../utils/cn";
-import { readBookmarkIds, saveBookmarkIds } from "../../utils/bookmark-storage";
+import { parseBookmarkIds, saveBookmarkIds, subscribeBookmarkIds, getBookmarkSnapshot, getServerBookmarkSnapshot } from "../../utils/bookmark-storage";
 
 interface MovieGridProps {
   movies: TmdbMovieListItem[];
 }
 
 export function MovieGrid({ movies }: MovieGridProps) {
-  const [bookmarkIds, setBookmarkIds] = useState<number[]>(readBookmarkIds);
+  const snapshot = useSyncExternalStore(subscribeBookmarkIds, getBookmarkSnapshot, getServerBookmarkSnapshot);
+  const bookmarkIds = useMemo(() => parseBookmarkIds(snapshot), [snapshot]);
   const moviesState = movies.map((movie) => ({
     ...movie,
     isBookmarked: bookmarkIds.includes(movie.id),
@@ -18,7 +21,6 @@ export function MovieGrid({ movies }: MovieGridProps) {
     const nextIds = bookmarkIds.includes(movieId)
       ? bookmarkIds.filter((id) => id !== movieId)
       : [...bookmarkIds, movieId];
-    setBookmarkIds(nextIds);
     saveBookmarkIds(nextIds);
   }
   return (
@@ -29,8 +31,7 @@ export function MovieGrid({ movies }: MovieGridProps) {
           <div className="relative">
             {/* 포스터 이미지 */}
             <Link
-              to="/movies/$movieId"
-              params={{ movieId: String(movie.id) }}
+              href={`/movies/${movie.id}`}
             >
               <img
                 src={
@@ -67,8 +68,7 @@ export function MovieGrid({ movies }: MovieGridProps) {
 
           <div className="flex flex-col m-0 text-start">
             <Link
-              to="/movies/$movieId"
-              params={{ movieId: String(movie.id) }}
+              href={`/movies/${movie.id}`}
               className="no-underline pt-[5px] h-[27px] text-[14px] font-extrabold text-[#17191E]"
             >
               {movie.title}
