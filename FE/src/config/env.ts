@@ -1,4 +1,5 @@
 export const env = {
+  apiBaseUrl: (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080").replace(/\/+$/, ""),
   tmdbApiBaseUrl: (import.meta.env.VITE_TMDB_API_BASE_URL || "https://api.themoviedb.org/3").replace(/\/+$/, ""),
   tmdbAccessToken: import.meta.env.VITE_TMDB_ACCESS_TOKEN?.trim() || "",
 };

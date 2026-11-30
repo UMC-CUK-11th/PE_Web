@@ -1,0 +1,4 @@
+.next/
+out/
+.turbo/
+.env.local

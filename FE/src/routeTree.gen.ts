@@ -10,12 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as AuthenticatedMypageRouteRouteImport } from './routes/_authenticated/mypage/route'
 import { Route as MoviesMovieIdRouteImport } from './routes/movies.$movieId'
+import { Route as AuthenticatedMypageIndexRouteImport } from './routes/_authenticated/mypage/index'
+import { Route as AuthenticatedMypageEditRouteImport } from './routes/_authenticated/mypage/edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -23,39 +38,104 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedMypageRouteRoute =
+  AuthenticatedMypageRouteRouteImport.update({
+    id: '/mypage',
+    path: '/mypage',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const MoviesMovieIdRoute = MoviesMovieIdRouteImport.update({
   id: '/movies/$movieId',
   path: '/movies/$movieId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedMypageIndexRoute =
+  AuthenticatedMypageIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedMypageRouteRoute,
+  } as any)
+const AuthenticatedMypageEditRoute = AuthenticatedMypageEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AuthenticatedMypageRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
   '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
+  '/mypage': typeof AuthenticatedMypageRouteRouteWithChildren
   '/movies/$movieId': typeof MoviesMovieIdRoute
+  '/mypage/edit': typeof AuthenticatedMypageEditRoute
+  '/mypage/': typeof AuthenticatedMypageIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
   '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
   '/movies/$movieId': typeof MoviesMovieIdRoute
+  '/mypage/edit': typeof AuthenticatedMypageEditRoute
+  '/mypage': typeof AuthenticatedMypageIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/login': typeof LoginRoute
   '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
+  '/_authenticated/mypage': typeof AuthenticatedMypageRouteRouteWithChildren
   '/movies/$movieId': typeof MoviesMovieIdRoute
+  '/_authenticated/mypage/edit': typeof AuthenticatedMypageEditRoute
+  '/_authenticated/mypage/': typeof AuthenticatedMypageIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/search' | '/movies/$movieId'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/search'
+    | '/signup'
+    | '/mypage'
+    | '/movies/$movieId'
+    | '/mypage/edit'
+    | '/mypage/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/search' | '/movies/$movieId'
-  id: '__root__' | '/' | '/search' | '/movies/$movieId'
+  to:
+    | '/'
+    | '/login'
+    | '/search'
+    | '/signup'
+    | '/movies/$movieId'
+    | '/mypage/edit'
+    | '/mypage'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/search'
+    | '/signup'
+    | '/_authenticated/mypage'
+    | '/movies/$movieId'
+    | '/_authenticated/mypage/edit'
+    | '/_authenticated/mypage/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
   SearchRoute: typeof SearchRoute
+  SignupRoute: typeof SignupRoute
   MoviesMovieIdRoute: typeof MoviesMovieIdRoute
 }
 
@@ -68,12 +148,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/mypage': {
+      id: '/_authenticated/mypage'
+      path: '/mypage'
+      fullPath: '/mypage'
+      preLoaderRoute: typeof AuthenticatedMypageRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/movies/$movieId': {
       id: '/movies/$movieId'
@@ -82,12 +190,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoviesMovieIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/mypage/': {
+      id: '/_authenticated/mypage/'
+      path: '/'
+      fullPath: '/mypage/'
+      preLoaderRoute: typeof AuthenticatedMypageIndexRouteImport
+      parentRoute: typeof AuthenticatedMypageRouteRoute
+    }
+    '/_authenticated/mypage/edit': {
+      id: '/_authenticated/mypage/edit'
+      path: '/edit'
+      fullPath: '/mypage/edit'
+      preLoaderRoute: typeof AuthenticatedMypageEditRouteImport
+      parentRoute: typeof AuthenticatedMypageRouteRoute
+    }
   }
 }
 
+interface AuthenticatedMypageRouteRouteChildren {
+  AuthenticatedMypageEditRoute: typeof AuthenticatedMypageEditRoute
+  AuthenticatedMypageIndexRoute: typeof AuthenticatedMypageIndexRoute
+}
+
+const AuthenticatedMypageRouteRouteChildren: AuthenticatedMypageRouteRouteChildren =
+  {
+    AuthenticatedMypageEditRoute: AuthenticatedMypageEditRoute,
+    AuthenticatedMypageIndexRoute: AuthenticatedMypageIndexRoute,
+  }
+
+const AuthenticatedMypageRouteRouteWithChildren =
+  AuthenticatedMypageRouteRoute._addFileChildren(
+    AuthenticatedMypageRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedMypageRouteRoute: typeof AuthenticatedMypageRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedMypageRouteRoute: AuthenticatedMypageRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
   SearchRoute: SearchRoute,
+  SignupRoute: SignupRoute,
   MoviesMovieIdRoute: MoviesMovieIdRoute,
 }
 export const routeTree = rootRouteImport
