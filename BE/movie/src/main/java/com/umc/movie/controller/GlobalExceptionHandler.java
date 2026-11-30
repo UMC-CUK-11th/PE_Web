@@ -33,6 +33,13 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler({DataIntegrityViolationException.class, IllegalArgumentException.class})
   public ResponseEntity<ApiResponse<Void>> handleConflict(Exception exception) {
+    String causeMessage = exception instanceof DataIntegrityViolationException
+        ? exception.getCause() == null ? "" : String.valueOf(exception.getCause().getMessage())
+        : "";
+    if (causeMessage.toLowerCase().contains("uk_favorite_member_movie")) {
+      return ResponseEntity.status(409)
+          .body(ApiResponse.failure("FAVORITE409_1", "이미 즐겨찾기에 등록된 영화입니다."));
+    }
     String message = exception instanceof IllegalArgumentException
         ? exception.getMessage()
         : "이미 존재하는 데이터입니다.";

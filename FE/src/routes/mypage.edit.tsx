@@ -1,4 +1,0 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { EditMyInfoPage } from "../pages/members/edit-my-info-page";
-
-export const Route = createFileRoute("/mypage/edit")({ component: EditMyInfoPage });

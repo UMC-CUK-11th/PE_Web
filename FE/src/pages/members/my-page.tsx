@@ -1,8 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { getMyInfo } from "../../api/members/me";
+import { getFavorites } from "../../api/favorites";
 
 export function MyPage() {
-  const memberQuery = { isPending: false, isError: false, data: { result: { email: "", nickname: "" } } };
-  const favoritesQuery = { isPending: false, isError: false, data: [] as { movieId: number; title?: string; movieTitle?: string }[] };
+  const memberQuery = useQuery({ queryKey: ["members", "me"], queryFn: getMyInfo, retry: false });
+  const favoritesQuery = useQuery({ queryKey: ["favorites"], queryFn: getFavorites, retry: false });
 
   return (
     <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">

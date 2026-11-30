@@ -1,17 +1,30 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getMyInfo, updateMyInfo } from "../../api/members/me";
 
 const inputClassName = "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
 
 export function EditMyInfoPage() {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const memberQuery = useQuery({ queryKey: ["members", "me"], queryFn: getMyInfo, retry: false });
   const [nickname, setNickname] = useState("");
-  const memberQuery = { isPending: false, isError: false, data: { result: { email: "" } } };
-  const updateMutation = { isPending: false, isError: false };
+  useEffect(() => {
+    if (memberQuery.data) setNickname(memberQuery.data.result.nickname);
+  }, [memberQuery.data]);
+  const updateMutation = useMutation({
+    mutationFn: updateMyInfo,
+    onSuccess: async (response) => {
+      queryClient.setQueryData(["members", "me"], response);
+      await navigate({ to: "/mypage" });
+    },
+  });
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const value = nickname.trim();
     if (value.length < 2 || value.length > 12) return;
-
+    updateMutation.mutate(value);
   };
 
   return <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">
