@@ -1,3 +1,5 @@
+import { MovieRecordController } from './controller/movie-record.controller.js';
+import { MovieRecordService } from './service/movie-record.service.js';
 // src/app.module.ts
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -49,7 +51,14 @@ import { JwtModule } from '@nestjs/jwt';
     RatingController,
     AuthController,
     FavoriteController,
+    MovieRecordController,
   ],
-  providers: [MemberService, RatingService, AuthService, FavoriteService],
+  providers: [
+    MemberService,
+    RatingService,
+    AuthService,
+    FavoriteService,
+    MovieRecordService,
+  ],
 })
 export class AppModule {}
