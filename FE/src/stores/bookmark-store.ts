@@ -34,7 +34,7 @@ export const useBookmarkStore = create<BookmarkState>()(
     {
       // persist가 이 키 아래에 상태를 저장하고 앱 시작 시 다시 읽는다.
       name: "umcine-bookmark-store",
-      storage: createJSONStorage(() => localStorage),
+      storage: typeof window === "undefined" ? undefined : createJSONStorage(() => localStorage),
       // 함수는 저장할 필요가 없으므로 ID 배열만 localStorage에 남긴다.
       partialize: (state) => ({
         bookmarkIds: state.bookmarkIds,
