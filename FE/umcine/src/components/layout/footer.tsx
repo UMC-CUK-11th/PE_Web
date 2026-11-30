@@ -3,7 +3,7 @@ export function Footer() {
     <>
       <footer className="flex justify-end items-center max-h-[57px] px-20 py-[16px] gap-[8px] border border-[#e3e6eb]">
         <img
-          src="\images\logos\tmdb-logo.svg"
+          src="/images/logos/tmdb-logo.svg"
           alt="logo"
           className="w-[24px] h-[24px]"
         />

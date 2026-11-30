@@ -1,3 +1,6 @@
+"use client";
+
+import { getBrowserStorage } from "../utils/browser-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -19,7 +22,8 @@ export const useBookmarkStore = create<BookmarkStore>()(
     }),
     {
       name: "umcine-bookmark-store",
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => getBrowserStorage("local")),
+      skipHydration: true,
       partialize: (state) => ({
         bookmarkedMovieIds: state.bookmarkedMovieIds,
       }),

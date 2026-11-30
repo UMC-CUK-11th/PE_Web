@@ -1,4 +1,6 @@
-import { useNavigate } from "@tanstack/react-router";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { useFavorite } from "../hooks/use-favorite";
 import { getApiErrorMessage } from "../utils/get-api-error-message";
 
@@ -8,12 +10,12 @@ interface BookmarkButtonProps {
 }
 
 export function BookmarkButton({ movieId, variant }: BookmarkButtonProps) {
-  const navigate = useNavigate();
+  const navigate = useRouter();
   const { accessToken, isFavorite: isBookmarked, query, mutation } = useFavorite(movieId, variant);
 
   async function handleToggle() {
     if (!accessToken) {
-      navigate({ to: "/login" });
+      navigate.push("/login");
       return;
     }
     if (mutation.isPending || query.isFetching) return;

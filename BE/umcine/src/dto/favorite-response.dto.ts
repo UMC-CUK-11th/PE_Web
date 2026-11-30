@@ -1,5 +1,4 @@
-// src/dto/favorite-response.dto.ts
-import { Favorite } from '../entity/favorite.entity.js';
+import type { Favorite } from '../entity/favorite.entity.js';
 
 export class FavoriteResponseDto {
   favoriteId: number;

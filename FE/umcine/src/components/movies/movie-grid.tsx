@@ -1,5 +1,7 @@
+"use client";
+
 import type { TmdbMovieListItem } from "../../api/movies/models";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { BookmarkButton } from "../bookmark-button";
 
 interface MovieGridProps {
@@ -15,8 +17,7 @@ export function MovieGrid({ movies }: MovieGridProps) {
           <div className="relative">
             {/* 포스터 이미지 */}
             <Link
-              to="/movies/$movieId"
-              params={{ movieId: String(movie.id) }}
+              href={`/movies/${movie.id}`}
             >
               <img
                 src={
@@ -34,8 +35,7 @@ export function MovieGrid({ movies }: MovieGridProps) {
 
           <div className="flex flex-col m-0 text-start">
             <Link
-              to="/movies/$movieId"
-              params={{ movieId: String(movie.id) }}
+              href={`/movies/${movie.id}`}
               className="no-underline pt-[5px] h-[27px] text-[14px] font-extrabold text-[#17191E]"
             >
               {movie.title}
