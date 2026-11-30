@@ -1,6 +1,7 @@
 // 이 파일은 영화 한 편의 포스터·제목·개봉일을 카드로 표시한다.
 // 영화 배열을 반복하는 MovieGrid와 분리해 카드 모양과 링크를 재사용한다.
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
+
 import type { TmdbMovieListItem } from "../../api/movies/models";
 import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
 import { BookmarkButton } from "./bookmark-button";
@@ -16,8 +17,7 @@ export function MovieCard({ movie }: MovieCardProps) {
       <div className="relative aspect-[2/3] w-full">
         {/* URL 파라미터는 문자열이므로 숫자 ID를 변환해 전달한다. */}
         <Link
-          to="/movies/$movieId"
-          params={{ movieId: String(movie.id) }}
+          href={`/movies/${movie.id}`}
           className="block h-full"
         >
           {posterUrl ? <img
@@ -38,8 +38,7 @@ export function MovieCard({ movie }: MovieCardProps) {
       <div className="p-3">
         <h3 className="mb-1 overflow-hidden text-ellipsis whitespace-nowrap text-[15px] font-bold">
           <Link
-            to="/movies/$movieId"
-            params={{ movieId: String(movie.id) }}
+            href={`/movies/${movie.id}`}
           >
             {movie.title}
           </Link>
