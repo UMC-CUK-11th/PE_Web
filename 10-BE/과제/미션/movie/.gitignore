@@ -1,0 +1,8 @@
+.gradle/
+build/
+.env
+bin/
+
+# 배포용 비밀 값과 EC2 키 페어
+.env.production
+*.pem

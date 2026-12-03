@@ -1,0 +1,17 @@
+# 모든 환경에 공통인 설정. 환경마다 다른 값은 application-{프로필}.yml에 둔다
+spring:
+  application:
+    name: movie
+  profiles:
+    # 프로필을 지정하지 않으면 로컬 설정으로 실행한다
+    default: local
+  jpa:
+    hibernate:
+      # 테이블은 schema.sql로 준비하고 앱은 매핑이 맞는지만 확인한다
+      ddl-auto: validate
+    open-in-view: false
+server:
+  port: ${PORT:8080}
+jwt:
+  secret: ${JWT_SECRET}
+  access-expiration: ${JWT_ACCESS_EXPIRATION:3600}
