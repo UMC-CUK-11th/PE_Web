@@ -1,0 +1,17 @@
+# EC2에서 SPRING_PROFILES_ACTIVE=prod로 실행할 때 쓰는 설정
+# 비밀 값과 주소는 파일에 적지 않고 실행 환경의 환경변수로 받는다
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME:movie_db}?connectionTimeZone=Asia/Seoul
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+server:
+  # 외부(프론트, Postman)에서 들어오는 요청을 받아야 한다
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  error:
+    # 운영에서는 예외 메시지를 응답에 그대로 내보내지 않는다
+    include-message: never
+app:
+  cors:
+    # 쉼표로 여러 개 적을 수 있다. 예: https://umcine.vercel.app,http://localhost:5173
+    allowed-origins: ${FRONTEND_ORIGINS}
