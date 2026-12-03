@@ -36,3 +36,9 @@ dist-ssr
 /.next/
 /next-env.d.ts
 *.tsbuildinfo
+
+# Local environment files and Vercel project link
+.env
+.env.*
+!.env.example
+/.vercel/

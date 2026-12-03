@@ -68,7 +68,7 @@ async function mockSession(page: Page, authenticated = true) {
 
 test.beforeEach(async ({ page }) => {
   // 회원 API는 live 테스트에서 실제 서버에 연결합니다. TMDB 데이터만 고정합니다.
-  await page.route("https://api.themoviedb.org/**", (route) => route.fulfill({ json: route.request().url().includes("/movie/550") ? movie : { page: 1, results: [movie], total_pages: 1, total_results: 1 } }));
+  await page.route("**/api/tmdb/**", (route) => route.fulfill({ json: route.request().url().includes("/movie/550") ? movie : { page: 1, results: [movie], total_pages: 1, total_results: 1 } }));
 });
 
 test("로그인하지 않은 사용자의 인증 그룹 직접 접근 제한", async ({ page }, info) => {
