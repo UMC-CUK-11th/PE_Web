@@ -6,7 +6,7 @@ const movie = { id: 550, title: "파이트 클럽", original_title: "Fight Club"
   genres: [{ id: 18, name: "드라마" }], genre_ids: [18], runtime: 139, tagline: "" };
 
 test.beforeEach(async ({ page }) => {
-  await page.route("https://api.themoviedb.org/**", async (route) => {
+  await page.route("**/api/tmdb/**", async (route) => {
     const url = new URL(route.request().url());
     const pageNumber = Number(url.searchParams.get("page") || 1);
     await route.fulfill({ json: url.pathname.endsWith("/550") ? movie : {
@@ -20,6 +20,7 @@ test("App Router 이동, 검색어와 페이지 보존, 뒤로 가기, 동적 �
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page).toHaveTitle("UMCine");
+  await expect(page.getByRole("heading", { name: "지금 인기 있는 영화" })).toBeVisible();
   await page.getByRole("button", { name: "2페이지" }).click();
   await expect(page).toHaveURL(/page=2$/);
   await expect(page.getByRole("button", { name: "2페이지" })).toHaveAttribute("aria-current", "page");

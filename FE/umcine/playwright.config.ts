@@ -16,6 +16,6 @@ export default defineConfig({
     command: "npm run start",
     url: "http://localhost:5173/signup",
     reuseExistingServer: false,
-    env: { NEXT_PUBLIC_API_BASE_URL: "http://localhost:8080", NEXT_PUBLIC_TMDB_ACCESS_TOKEN: "e2e-placeholder-not-a-real-token" },
+    env: { NEXT_PUBLIC_API_BASE_URL: "http://localhost:8080" },
   },
 });
