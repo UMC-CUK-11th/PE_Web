@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { SearchPage } from '../../src/pages/movies/search-page';
+import { SearchPage } from '../../src/views/movies/search-page';
 
 export default function Page() {
   return (

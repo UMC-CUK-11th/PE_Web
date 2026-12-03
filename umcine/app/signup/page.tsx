@@ -1,4 +1,4 @@
-import { SignupPage } from '../../src/pages/auth/signup-page';
+import { SignupPage } from '../../src/views/auth/signup-page';
 
 export default function Page() {
   return <SignupPage />;
