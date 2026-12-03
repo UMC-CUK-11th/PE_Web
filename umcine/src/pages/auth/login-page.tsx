@@ -1,10 +1,16 @@
-import { useState } from 'react';
-import { Link } from '@tanstack/react-router';
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useLoginMutation } from '../../hooks/use-login-mutation';
+import { useAuthStore } from '../../stores/auth-store';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginPage() {
+  const router = useRouter();
+  const accessToken = useAuthStore((state) => state.accessToken);
   const loginMutation = useLoginMutation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -12,6 +18,10 @@ export function LoginPage() {
   const isEmailValid = EMAIL_REGEX.test(email.trim());
   const isPasswordValid = password.length > 0;
   const canSubmit = isEmailValid && isPasswordValid;
+
+  useEffect(() => {
+    if (accessToken) router.replace('/');
+  }, [accessToken, router]);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -65,7 +75,7 @@ export function LoginPage() {
       <p className='mt-6 text-center text-sm text-gray-500'>
         계정이 없으신가요?{' '}
         <Link
-          to='/signup'
+          href='/signup'
           className='font-semibold text-blue-600 no-underline hover:underline'
         >
           회원가입

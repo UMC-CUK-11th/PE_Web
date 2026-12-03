@@ -1,11 +1,15 @@
-import { Link, useNavigate, useSearch } from '@tanstack/react-router';
+'use client';
+
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect, type SubmitEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { searchMovies } from '../../api/movies/search-movies';
 
 export function SearchPage() {
-  const { query } = useSearch({ from: '/search' });
-  const navigate = useNavigate({ from: '/search' });
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const query = searchParams.get('query') ?? undefined;
 
   const [searchText, setSearchText] = useState(query ?? '');
 
@@ -28,9 +32,7 @@ export function SearchPage() {
     event.preventDefault();
     const nextQuery = searchText.trim();
 
-    navigate({
-      search: nextQuery ? { query: nextQuery } : {},
-    });
+    router.push(nextQuery ? `/search?query=${encodeURIComponent(nextQuery)}` : '/search');
   }
 
   return (
@@ -74,10 +76,7 @@ export function SearchPage() {
                 <p>{movie.release_date}</p>
                 <p>{movie.overview}</p>
 
-                <Link
-                  to='/movies/$movieId'
-                  params={{ movieId: String(movie.id) }}
-                >
+                <Link href={`/movies/${movie.id}`}>
                   상세 보기
                 </Link>
               </li>

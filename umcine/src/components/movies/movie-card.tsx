@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 import type { Movie } from '../../types/movie';
 
 interface MovieCardProps {
@@ -16,8 +16,7 @@ export function MovieCard({
     <article className='min-w-0 overflow-hidden rounded-lg bg-white'>
       {/* 포스터 클릭 시 상세 페이지로 이동 */}
       <Link
-        to='/movies/$movieId'
-        params={{ movieId: String(movie.id) }}
+        href={`/movies/${movie.id}`}
         className='block overflow-hidden rounded-lg no-underline'
         aria-label={`${movie.title} 상세 페이지`}
       >
@@ -32,8 +31,7 @@ export function MovieCard({
         {/* 제목 클릭 시에도 같은 상세 페이지로 이동 */}
         <div className='min-w-0'>
           <Link
-            to='/movies/$movieId'
-            params={{ movieId: String(movie.id) }}
+            href={`/movies/${movie.id}`}
             className='line-clamp-2 text-sm font-semibold text-gray-900 no-underline hover:text-blue-600'
           >
             {movie.title}

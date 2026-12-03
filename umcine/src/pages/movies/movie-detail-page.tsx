@@ -1,4 +1,7 @@
-import { Link, useParams } from '@tanstack/react-router';
+'use client';
+
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getMovieDetail } from '../../api/movies/get-movie-detail';
@@ -6,7 +9,8 @@ import { useBookmarks } from '../../data/movies';
 import { getMovieDetailErrorMessage } from '../../utils/movies/get-movie-detail-error-message';
 
 export function MovieDetailPage() {
-  const { movieId: movieIdParam } = useParams({ from: '/movies/$movieId' });
+  const params = useParams<{ movieId: string }>();
+  const movieIdParam = params.movieId;
   const movieId = Number(movieIdParam);
   const isValidMovieId = Number.isInteger(movieId) && movieId > 0;
 
@@ -32,7 +36,7 @@ export function MovieDetailPage() {
             올바르지 않은 영화 번호예요.
           </h2>
           <Link
-            to='/'
+            href='/'
             className='text-sm text-blue-600 no-underline hover:underline'
           >
             영화 목록으로 돌아가기
@@ -61,7 +65,7 @@ export function MovieDetailPage() {
               '영화 정보를 불러오지 못했어요.'}
           </h2>
           <Link
-            to='/'
+            href='/'
             className='text-sm text-blue-600 no-underline hover:underline'
           >
             영화 목록으로 돌아가기
@@ -94,7 +98,7 @@ export function MovieDetailPage() {
 
         <div className='absolute inset-0 flex flex-col justify-between px-6 py-6 sm:px-16 sm:pb-12'>
           <Link
-            to='/'
+            href='/'
             className='w-fit text-sm text-white no-underline hover:text-gray-300'
           >
             ← 영화 목록
