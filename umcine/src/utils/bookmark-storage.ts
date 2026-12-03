@@ -1,6 +1,8 @@
 const BOOKMARK_STORAGE_KEY = 'umcine-bookmarks';
 
 export function readBookmarkIds(): number[] {
+  if (typeof window === 'undefined') return [];
+
   const storedValue = localStorage.getItem(BOOKMARK_STORAGE_KEY);
   /* 브라우저에 존재하는 localStorage에서 북마크 ID들을 읽어옴 */
   /* getItem은 원래 locaStorage가 가지고 있는 메서드임 */
@@ -23,6 +25,8 @@ export function readBookmarkIds(): number[] {
 }
 
 export function saveBookmarkIds(movieIds: number[]) {
+  if (typeof window === 'undefined') return;
+
   /* 브라우저의 localStorage에 북마크 ID들을 저장함 */
   localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(movieIds));
 }

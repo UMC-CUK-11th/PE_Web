@@ -1,10 +1,14 @@
-import { Link, useNavigate } from '@tanstack/react-router';
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { getMe } from '../../api/members/me';
 import { useAuthStore } from '../../stores/auth-store';
 
 export function Header() {
-  const navigate = useNavigate();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const accessToken = useAuthStore((state) => state.accessToken);
   const meQuery = useQuery({
@@ -35,24 +39,15 @@ export function Header() {
           aria-label='주요 메뉴'
         >
           <Link
-            to='/'
-            className='text-[13px] text-gray-500 no-underline transition-colors hover:text-gray-900 sm:text-sm'
-            activeProps={{
-              className:
-                'text-[13px] font-semibold text-gray-900 no-underline sm:text-sm',
-            }}
-            activeOptions={{ exact: true }}
+            href='/'
+            className={`${pathname === '/' ? 'font-semibold text-gray-900' : 'text-gray-500 hover:text-gray-900'} text-[13px] no-underline transition-colors sm:text-sm`}
           >
             영화
           </Link>
 
           <Link
-            to='/search'
-            className='text-[13px] text-gray-500 no-underline transition-colors hover:text-gray-900 sm:text-sm'
-            activeProps={{
-              className:
-                'text-[13px] font-semibold text-gray-900 no-underline sm:text-sm',
-            }}
+            href='/search'
+            className={`${pathname === '/search' ? 'font-semibold text-gray-900' : 'text-gray-500 hover:text-gray-900'} text-[13px] no-underline transition-colors sm:text-sm`}
           >
             검색
           </Link>
@@ -64,7 +59,7 @@ export function Header() {
             type='button'
             className='flex items-center justify-center rounded p-1'
             aria-label='검색'
-            onClick={() => navigate({ to: '/search' })}
+            onClick={() => router.push('/search')}
           >
             <img
               src='/icons/movie-icons/search.svg'
@@ -76,7 +71,7 @@ export function Header() {
 
           {!accessToken ? (
             <Link
-              to='/login'
+              href='/login'
               className='rounded-md bg-blue-600 px-2.5 py-2 text-xs font-semibold text-white no-underline transition-colors hover:bg-blue-700 sm:px-4 sm:text-sm'
             >
               로그인
@@ -85,7 +80,7 @@ export function Header() {
             <span className='inline-block h-9 w-24 animate-pulse rounded-md bg-gray-200 sm:h-10' />
           ) : (
             <Link
-              to='/my'
+              href='/my'
               className='rounded-md bg-blue-600 px-2.5 py-2 text-xs font-semibold text-white no-underline transition-colors hover:bg-blue-700 sm:px-4 sm:text-sm'
             >
               마이페이지

@@ -162,9 +162,12 @@ function toggleBookmark(movieId: number) {
   bookmarkedIds = next;
   listeners.forEach((listener) => listener());
 }
+const emptyBookmarks = new Set<number>();
+const getSnapshot = () => bookmarkedIds;
+const getServerSnapshot = () => emptyBookmarks;
 
 export function useBookmarks() {
-  const ids = useSyncExternalStore(subscribe, () => bookmarkedIds);
+  const ids = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return {
     bookmarkedIds: ids,
     isBookmarked: (movieId: number) => ids.has(movieId),
