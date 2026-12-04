@@ -6,7 +6,6 @@ import { useState } from "react";
 import { getMovies } from "../../api/movies/get-movies";
 import { MovieGrid } from "../../components/movies/movie-grid";
 import { Pagination } from "../../components/movies/pagination";
-import { env } from "../../config/env";
 
 export function MovieListPage() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -31,9 +30,6 @@ export function MovieListPage() {
       ) : errorMessage ? (
         <div role="alert" className="py-10 text-center text-red-400">
           <p>{errorMessage}</p>
-          {(!env.tmdbApiBaseUrl || !env.tmdbAccessToken) && (
-            <p className="mt-2 text-sm text-gray-400">FE/.env.local에 TMDB 환경 변수를 설정하고 개발 서버를 다시 시작해 주세요.</p>
-          )}
         </div>
       ) : movies.length === 0 ? (
         <p role="status" className="py-10 text-center text-gray-400">조건에 맞는 영화가 없어요.</p>

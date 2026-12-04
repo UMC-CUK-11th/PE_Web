@@ -29,3 +29,7 @@ Next.js App Router의 `src/app/(authenticated)` Route Group과 공통 레이아�
 영화 목록·검색·상세의 북마크 버튼은 서버 즐겨찾기에 연결되어 있습니다. 상세 화면 하단에서 평점을 등록·수정·삭제할 수 있고, 처음 등록할 때 '즐겨찾기에도 함께 저장'을 선택하면 영화 기록 API로 두 데이터를 함께 저장합니다. 마이페이지에서 내 즐겨찾기와 평점을 확인할 수 있습니다.
 
 `.env.local`은 Git에서 제외됩니다. `NEXT_PUBLIC_` 값은 브라우저 빌드에 포함됩니다.
+
+## 10주차 배포
+
+Vercel에서 Next.js 프리셋을 선택합니다. GitHub 저장소를 가져오는 경우 Root Directory는 `FE`입니다. TMDB 읽기 토큰은 Next.js 서버에서만 읽는 `TMDB_ACCESS_TOKEN`에 등록합니다. 회원 기능 연동 시 `NEXT_PUBLIC_API_BASE_URL`과 `NEXT_PUBLIC_BACKEND_API_BASE_URL`에는 같은 HTTPS 백엔드 주소를 설정합니다. EC2의 HTTP 실습 주소는 Postman이나 Swagger에서 별도로 확인할 수 있습니다.
