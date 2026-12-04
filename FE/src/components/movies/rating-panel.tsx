@@ -1,6 +1,9 @@
+"use client";
+
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
+
 import { createMovieRecord, createRating, deleteRating, updateRating } from "../../api/ratings";
 import type { RatingResponse } from "../../api/members";
 import { useMemberId, useMyRatingsQuery } from "../../hooks/use-member-queries";
@@ -13,7 +16,7 @@ export function RatingPanel({ movieId }: { movieId: number }) {
   const existing = ratings.data?.find(rating => rating.movieId === movieId);
   return <section className="mx-auto max-w-[1200px] px-5 py-10">
     <h2 className="mb-5 text-2xl font-bold">내 평점</h2>
-    {!token ? <p><Link to="/login" className="text-red-400 underline">로그인</Link> 후 평점을 남길 수 있어요.</p>
+    {!token ? <p><Link href="/login" className="text-red-400 underline">로그인</Link> 후 평점을 남길 수 있어요.</p>
       : ratings.isLoading ? <p role="status">내 평점을 불러오는 중이에요.</p>
       : ratings.isError ? <p role="alert">{apiErrorMessage(ratings.error)}</p>
       : <RatingForm key={existing?.ratingId ?? "new"} movieId={movieId} existing={existing} />}

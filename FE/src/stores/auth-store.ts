@@ -3,14 +3,19 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 export const useAuthStore = create<{
   accessToken: string | null;
+  hydrated: boolean;
+  markHydrated: () => void;
   setAccessToken: (token: string | null) => void;
 }>()(
   persist(set => ({
     accessToken: null,
+    hydrated: false,
+    markHydrated: () => set({ hydrated: true }),
     setAccessToken: accessToken => set({ accessToken }),
   }), {
     name: "umcine-auth-store",
-    storage: createJSONStorage(() => localStorage),
+    storage: typeof window === "undefined" ? undefined : createJSONStorage(() => localStorage),
+    skipHydration: true,
     partialize: state => ({ accessToken: state.accessToken }),
   }),
 );

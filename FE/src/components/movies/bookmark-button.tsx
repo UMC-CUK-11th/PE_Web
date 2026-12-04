@@ -1,6 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { createFavorite, deleteFavorite, getFavoriteStatus } from "../../api/favorites";
 import { useFavoritesQuery, useMemberId } from "../../hooks/use-member-queries";
 import { useAuthStore } from "../../stores/auth-store";
@@ -17,7 +19,7 @@ export function BookmarkButton({ movieId, movieTitle, className = "", checkStatu
   const isBookmarked = checkStatus ? status.data?.isFavorite ?? false : favorites.data?.some(item => item.movieId === movieId) ?? false;
   const query = checkStatus ? status : favorites;
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [message, setMessage] = useState("");
   const mutation = useMutation({
     mutationFn: async () => {
@@ -33,7 +35,7 @@ export function BookmarkButton({ movieId, movieTitle, className = "", checkStatu
   return <span className={cn("inline-flex flex-col items-start", className)}>
     <button type="button" aria-label={`${movieTitle} 북마크 ${isBookmarked ? "해제" : "추가"}`} aria-pressed={isBookmarked}
       disabled={mutation.isPending || (Boolean(token) && (query.isLoading || query.isError))}
-      onClick={() => { setMessage(""); if (!token) { void navigate({ to: "/login" }); return; } mutation.mutate(); }}
+      onClick={() => { setMessage(""); if (!token) { router.push("/login"); return; } mutation.mutate(); }}
       className={cn("flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-white",
         isBookmarked ? "bg-white hover:bg-gray-200" : "bg-black/70 hover:bg-black/90")}>
       <img src={isBookmarked ? "/icons/bookmark.svg" : "/icons/bookmark-outline.svg"} alt="" aria-hidden="true" className={cn("h-5 w-5", !isBookmarked && "invert")} />
