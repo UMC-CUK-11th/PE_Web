@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/movie-records"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: json
+  content: |-
+    {
+      "movieId": 550,
+      "score": 5,
+      "comment": "평점과 즐겨찾기를 함께 저장",
+      "addToFavorites": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      pm.test('COMMON201', () => pm.expect(pm.response.json().code).to.eql('COMMON201'));
+      const result = pm.response.json().result;
+      if (pm.response.code === 201) pm.collectionVariables.set('ratingId', result.rating.ratingId);
+      pm.test('rating + favorite', () => { pm.expect(result.rating.movieId).to.eql(550); pm.expect(result.favorite.movieId).to.eql(550); });
+    language: text/javascript
+order: 11000

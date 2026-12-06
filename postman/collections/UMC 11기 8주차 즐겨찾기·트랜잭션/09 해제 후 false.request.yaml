@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/favorites/550"
+method: GET
+headers:
+  Authorization: "Bearer {{tokenA}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('COMMON200', () => pm.expect(pm.response.json().code).to.eql('COMMON200'));
+      pm.test('false', () => pm.expect(pm.response.json().result.isFavorite).to.eql(false));
+    language: text/javascript
+order: 9000

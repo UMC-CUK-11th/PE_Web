@@ -1,0 +1,9 @@
+$kind: collection
+description: 01부터 순서대로 실행. 실제 응답을 캡처하세요.
+variables:
+  baseUrl: http://127.0.0.1:8080
+  testPassword: Umcine123!
+  stamp: ""
+  shortStamp: ""
+  tokenA: ""
+  ratingId: ""

@@ -30,6 +30,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor).addPathPatterns("/**")
                 .excludePathPatterns("/auth/**", "/members", "/members/nickname/**",
-                        "/members/email/**", "/members/*/ratings", "/error");
+                        "/members/email/**", "/members/*/ratings", "/error",
+                        "/swagger-ui", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs", "/v3/api-docs/**");
     }
 }

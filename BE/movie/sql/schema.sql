@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS rating (
     FOREIGN KEY (member_id) REFERENCES member(member_id),
     UNIQUE KEY uk_rating_member_movie (member_id, movie_id)
 );
--- 8주차를 위한 테이블만 준비한다. 이번 주차에는 Favorite API를 구현하지 않는다.
+-- 8주차 즐겨찾기 API가 사용하는 회원·TMDB 영화 관계.
 CREATE TABLE IF NOT EXISTS favorite (
     favorite_id BIGINT AUTO_INCREMENT PRIMARY KEY,
     member_id BIGINT NOT NULL,

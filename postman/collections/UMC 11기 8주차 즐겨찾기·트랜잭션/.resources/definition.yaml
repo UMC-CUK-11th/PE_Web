@@ -1,0 +1,9 @@
+$kind: collection
+description: 01부터 순서대로 실행하세요. 캡처 1~6 후 정리 요청을 실행합니다. 계정 1개를 생성합니다.
+variables:
+  baseUrl: "http://127.0.0.1:8080"
+  testPassword: "Umcine123!"
+  stamp: ""
+  shortStamp: ""
+  tokenA: ""
+  ratingId: ""

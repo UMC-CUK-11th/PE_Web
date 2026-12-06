@@ -5,3 +5,8 @@ workspace:
 localResources:
   collections:
     - ../postman/collections/UMC 11기 7주차 필수 인증·인가
+    - ../postman/collections/UMC 11기 8주차 즐겨찾기·트랜잭션
+
+cloudResources:
+  collections:
+    ../postman/collections/UMC 11기 8주차 즐겨찾기·트랜잭션 Copy: 36e30375-4f3e-4663-91ab-d0fdd173611f

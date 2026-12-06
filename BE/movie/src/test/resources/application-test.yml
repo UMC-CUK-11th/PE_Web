@@ -1,0 +1,17 @@
+# The Gradle test task selects this profile; no local credentials or MySQL are loaded.
+spring:
+  datasource:
+    url: jdbc:h2:mem:movie-test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  cors-origins: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
+
+jwt:
+  secret: test-profile-only-0123456789-abcdef
+  access-expiration: 3600

@@ -16,6 +16,6 @@ export function checkNickname(nickname: string) {
 export function checkEmail(email: string) {
   return apiClient.get("members/email/" + encodeURIComponent(email)).json<AvailabilityResponse>();
 }
-export function getMemberRatings(memberId: number) {
-  return apiClient.get("members/" + memberId + "/ratings").json<MemberRating[]>();
+export function getMemberRatings(memberId: number, signal?: AbortSignal) {
+  return apiClient.get("members/" + memberId + "/ratings", { signal }).json<MemberRating[]>();
 }

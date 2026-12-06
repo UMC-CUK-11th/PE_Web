@@ -5,6 +5,7 @@ import { BookmarkButton } from "../../components/bookmark-button";
 import { MovieImage } from "../../components/movies/movie-image";
 import { getTmdbBackdropUrl, getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
 import { getMovieDetailErrorMessage } from "../../utils/movies/get-movie-detail-error-message";
+import { RatingEditor } from "../../components/movies/rating-editor";
 
 export function MovieDetailPage() {
   const { movieId: movieIdParam } = useParams({ from: "/movies/$movieId" });
@@ -44,5 +45,6 @@ export function MovieDetailPage() {
         <dl className="mt-6 grid gap-2 text-sm"><dt>개봉일</dt><dd>{movie.release_date || "정보 없음"}</dd><dt>상영 시간</dt><dd>{runtime}</dd></dl>
       </div>
     </section>
+    <RatingEditor movieId={movie.id} />
   </main>;
 }

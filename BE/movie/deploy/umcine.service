@@ -1,0 +1,21 @@
+[Unit]
+Description=UMCine movie API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/opt/umcine
+EnvironmentFile=/etc/umcine/umcine.env
+ExecStart=/usr/bin/java -jar /opt/umcine/movie-app.jar
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+SuccessExitStatus=143
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

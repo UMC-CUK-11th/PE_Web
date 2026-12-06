@@ -2,14 +2,30 @@
 
 기본 주소: `http://localhost:8080`. 영화 목록·검색·상세는 FE가 TMDB에 직접 요청한다.
 
-## 현재 계약: 7주차 인증·인가
+## 현재 계약: 8주차 즐겨찾기·영화 기록
+
+7주차 인증·인가 API와 아래 조회 계약을 유지하면서 다음 API를 추가했다. 모두 Bearer 토큰이 필요하며 memberId는 토큰으로 식별한다.
+
+| 기능 | Method / URL | 요청 | 성공 |
+| --- | --- | --- | --- |
+| 즐겨찾기 등록 | POST `/favorites` | movieId(양의 정수) | 201 / COMMON201, result: favoriteId·movieId·createdAt |
+| 내 즐겨찾기 목록 | GET `/favorites` | Bearer 토큰 | 200 / COMMON200, result: 최신 등록순 배열 |
+| 즐겨찾기 여부 | GET `/favorites/{movieId}` | 양의 movieId | 200 / COMMON200, result: isFavorite |
+| 즐겨찾기 해제 | DELETE `/favorites/{movieId}` | 양의 movieId | 200 / COMMON200, result:null |
+| 영화 기록 저장 | POST `/movie-records` | movieId·score·comment(선택)·addToFavorites(boolean 필수) | 201 / COMMON201, result: rating·favorite |
+
+즐겨찾기하지 않은 영화의 여부는 200·false, 빈 목록은 200·[]다. 없는 관계 삭제는 404 FAVORITE404_1, 중복 등록은 409 FAVORITE409_1이다. 영화 기록의 addToFavorites가 true이면 평점과 즐겨찾기를 같은 트랜잭션에서 저장하고, false이면 평점만 저장하며 favorite는 null이다. 기존 평점은 409 RATING409_1, 기존 즐겨찾기는 true일 때 409 FAVORITE409_1로 거절한다. score는 1~5 정수, comment는 최대 500자다.
+
+내 정보 조회·수정의 result에 `memberId`를 추가했다. FE는 이 값으로 공개 회원별 평점 조회를 연결하며 쓰기 요청의 권한은 서버가 토큰으로 판단한다. 비밀번호는 응답에 포함하지 않는다. 이름이 지정된 평점·즐겨찾기 UNIQUE 제약 위반도 각각 RATING409_1·FAVORITE409_1로 변환한다.
+
+## 유지되는 7주차 인증·인가 계약
 
 공통 성공 응답은 `isSuccess/code/message/result`다. 아래 회원·평점 응답에서 password는 제외한다.
 
 | 기능 | Method / URL | 요청 | 성공 |
 | --- | --- | --- | --- |
 | 로그인 | POST `/auth/login` | email, password | 200 / COMMON200, result: nickname·accessToken |
-| 내 정보 | GET `/members/me` | Bearer 토큰 | 200 / COMMON200, result: email·nickname·createdAt |
+| 내 정보 | GET `/members/me` | Bearer 토큰 | 200 / COMMON200, result: memberId·email·nickname·createdAt |
 | 내 정보 수정 | PATCH `/members/me` | Bearer 토큰, nickname(2~12자) | 200 / COMMON200, 변경된 내 정보 |
 | 평점 등록 | POST `/ratings` | Bearer 토큰, movieId·score·comment(선택) | 201 / COMMON201, result: RatingResponse |
 | 평점 수정 | PATCH `/ratings/{ratingId}` | Bearer 토큰, score·comment(선택) | 200 / COMMON200, result: RatingResponse |
@@ -77,7 +93,7 @@ erDiagram
 
 - Rating·Favorite 각각 `(member_id, movie_id)` 복합 UNIQUE.
 - movie_id는 TMDB 식별자이며 자체 movie 테이블을 참조하는 FK가 아니다.
-- Favorite은 이번 주에 스키마만 생성한다.
+- Favorite 엔티티·API는 8주차에 연결했다.
 - 스키마: `BE/movie/sql/schema.sql`, 반복 실행 가능한 추가용 시드: `BE/movie/sql/seed.sql`.
 - CORS 허용 origin: `http://localhost:5173`, `http://127.0.0.1:5173`.
 
@@ -107,7 +123,7 @@ erDiagram
 }
 ```
 
-위 JSON은 구조 설명용 예시다. 실제 실행 응답은 `docs/evidence/week06/api-responses.json`을 참고한다.
+위 JSON은 구조 설명용 예시다. 실행 중인 서버의 Swagger UI에서 실제 요청과 응답을 확인할 수 있다.
 
 | 실패 | HTTP / code | result |
 | --- | --- | --- |

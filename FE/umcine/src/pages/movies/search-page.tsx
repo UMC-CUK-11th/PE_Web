@@ -108,7 +108,6 @@ export function SearchPage() {
 
                           <BookmarkButton movieId={movie.id} />
 
-                          {/* 검색 결과에서도 해당 영화의 상세 route로 이동한다. */}
                           <Link
                             className="mt-auto pt-2 text-[12px] font-medium text-[#536be8] no-underline"
                             to="/movies/$movieId"

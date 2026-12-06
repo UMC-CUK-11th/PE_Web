@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { AuthCard, AuthField } from "../../components/auth/auth-ui";
 import { checkEmailDuplicate } from "../../api/members/check-email-duplicate";
 import { checkNicknameDuplicate } from "../../api/members/check-nickname-duplicate";
-import { signup } from "../../api/members/signup";
+import { useSignupMutation } from "../../hooks/use-signup-mutation";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}$/;
@@ -17,9 +17,10 @@ export function SignupPage() {
   const [duplicateCheck, setDuplicateCheck] = useState({
     email: DEFAULT_DUPLICATE_CHECK, nickname: DEFAULT_DUPLICATE_CHECK,
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [resultMessage, setResultMessage] = useState("");
-  const [isSuccess, setIsSuccess] = useState(false);
+  const signupMutation = useSignupMutation();
+  const isSubmitting = signupMutation.isPending;
+  const isSuccess = signupMutation.isSuccess;
+  const resultMessage = signupMutation.isError ? "회원가입에 실패했어요. 입력값을 확인하고 다시 시도해 주세요." : "";
 
   const isEmailValid = EMAIL_REGEX.test(form.email.trim());
   const isNicknameValid = form.nickname.trim().length >= 2 && form.nickname.trim().length <= 12;
@@ -36,8 +37,7 @@ export function SignupPage() {
       setDuplicateCheck((prev) => ({ ...prev, [key]: DEFAULT_DUPLICATE_CHECK }));
     }
     setForm((prev) => ({ ...prev, [key]: value }));
-    setResultMessage("");
-    setIsSuccess(false);
+    signupMutation.reset();
   }
 
   async function handleCheckDuplicate(key: DuplicateCheckKey) {
@@ -61,24 +61,11 @@ export function SignupPage() {
     }
   }
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSubmit || isSubmitting || isSuccess) return;
-    setIsSubmitting(true);
-    setResultMessage("");
-    try {
-      // 비밀번호 확인은 화면에서만 검사한다. 요청에는 세 필드만 보낸다.
-      const response = await signup({ email: form.email.trim(), nickname: form.nickname.trim(), password: form.password });
-      setIsSuccess(true);
-      setResultMessage(response.message);
-      window.alert(response.message);
-    } catch {
-      const message = "회원가입에 실패했어요. 입력값을 확인하고 다시 시도해 주세요.";
-      setResultMessage(message);
-      window.alert(message);
-    } finally {
-      setIsSubmitting(false);
-    }
+    // 비밀번호 확인은 화면에서만 검사한다. 요청에는 세 필드만 보낸다.
+    signupMutation.mutate({ email: form.email.trim(), nickname: form.nickname.trim(), password: form.password });
   }
 
   function duplicateButton(key: DuplicateCheckKey, valid: boolean) {
